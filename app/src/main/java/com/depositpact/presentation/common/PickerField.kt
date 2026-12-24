@@ -26,9 +26,15 @@ data class PickerOption(val code: String, val name: String)
 
 /** A button that opens a searchable list. */
 @Composable
-fun PickerField(label: Int, selected: String, options: List<PickerOption>, onSelect: (String) -> Unit) {
+fun PickerField(
+    label: Int,
+    selected: String,
+    options: List<PickerOption>,
+    enabled: Boolean = true,
+    onSelect: (String) -> Unit,
+) {
     var open by rememberSaveable { mutableStateOf(false) }
-    OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) {
+    OutlinedButton(onClick = { open = true }, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.label_value, stringResource(label), selected))
     }
     if (!open) return

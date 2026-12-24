@@ -6,11 +6,14 @@ import com.depositpact.data.local.AppDatabase
 import com.depositpact.data.local.PhoneDeviceCountry
 import com.depositpact.data.local.PhotoDao
 import com.depositpact.data.local.RentalDao
+import com.depositpact.data.local.SettlementDao
 import com.depositpact.data.repository.LocalPhotoRepository
 import com.depositpact.data.repository.LocalRentalRepository
+import com.depositpact.data.repository.LocalSettlementRepository
 import com.depositpact.domain.repository.DeviceCountry
 import com.depositpact.domain.repository.PhotoRepository
 import com.depositpact.domain.repository.RentalRepository
+import com.depositpact.domain.repository.SettlementRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -29,6 +32,9 @@ abstract class DataModule {
     abstract fun photoRepository(impl: LocalPhotoRepository): PhotoRepository
 
     @Binds
+    abstract fun settlementRepository(impl: LocalSettlementRepository): SettlementRepository
+
+    @Binds
     abstract fun deviceCountry(impl: PhoneDeviceCountry): DeviceCountry
 
     companion object {
@@ -42,5 +48,8 @@ abstract class DataModule {
 
         @Provides
         fun photoDao(database: AppDatabase): PhotoDao = database.photoDao()
+
+        @Provides
+        fun settlementDao(database: AppDatabase): SettlementDao = database.settlementDao()
     }
 }

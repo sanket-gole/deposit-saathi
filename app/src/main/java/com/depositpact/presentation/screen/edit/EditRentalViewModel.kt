@@ -3,11 +3,14 @@ package com.depositpact.presentation.screen.edit
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.depositpact.domain.model.Money
 import com.depositpact.domain.model.Rental
 import com.depositpact.domain.model.RentalDraft
 import com.depositpact.domain.model.RentalField
+import com.depositpact.domain.model.Settlement
 import com.depositpact.domain.repository.DeviceCountry
 import com.depositpact.domain.repository.RentalRepository
+import com.depositpact.domain.repository.SettlementRepository
 import com.depositpact.presentation.navigation.Routes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,14 +27,23 @@ data class EditRentalState(
     val isNew: Boolean,
     val draft: RentalDraft,
     val errors: Set<RentalField> = emptySet(),
+    /** Total of the cuts already recorded; null if there are none. Fixes the currency and the lowest deposit. */
+    val cutsTotal: Money? = null,
     val saving: Boolean = false,
     val saved: Boolean = false,
-)
+) {
+    fun invalidFields(draft: RentalDraft): Set<RentalField> {
+        val deposit = draft.depositMoney
+        val belowCuts = cutsTotal != null && deposit != null && deposit.minorUnits < cutsTotal.minorUnits
+        return draft.invalidFields() + if (belowCuts) setOf(RentalField.DEPOSIT) else emptySet()
+    }
+}
 
 @HiltViewModel
 class EditRentalViewModel @Inject constructor(
     savedState: SavedStateHandle,
     private val repository: RentalRepository,
+    settlementRepository: SettlementRepository,
     deviceCountry: DeviceCountry,
 ) : ViewModel() {
     private val rentalId: String? = savedState[Routes.RENTAL_ID]
@@ -44,9 +56,11 @@ class EditRentalViewModel @Inject constructor(
         if (rentalId != null) {
             viewModelScope.launch {
                 val rental = repository.observe(rentalId).first() ?: return@launch
+                val cuts = settlementRepository.observeCuts(rentalId).first()
                 original = rental
                 _state.update {
                     it.copy(
+                        cutsTotal = Settlement(rental.deposit, cuts).totalCuts.takeIf { cuts.isNotEmpty() },
                         draft = RentalDraft(
                             countryCode = rental.countryCode,
                             currencyCode = rental.deposit.currencyCode,
@@ -64,14 +78,16 @@ class EditRentalViewModel @Inject constructor(
     }
 
     /** Errors appear on save, and then disappear as the user fixes them. */
-    fun change(draft: RentalDraft) =
-        _state.update { it.copy(draft = draft, errors = it.errors intersect draft.invalidFields()) }
+    fun change(draft: RentalDraft) = _state.update {
+        val allowed = if (it.cutsTotal == null) draft else draft.copy(currencyCode = it.cutsTotal.currencyCode)
+        it.copy(draft = allowed, errors = it.errors intersect it.invalidFields(allowed))
+    }
 
     fun save() {
         val current = _state.value
         if (current.saving) return
         val draft = current.draft
-        val errors = draft.invalidFields()
+        val errors = current.invalidFields(draft)
         if (errors.isNotEmpty()) {
             _state.update { it.copy(errors = errors) }
             return
@@ -91,6 +107,7 @@ class EditRentalViewModel @Inject constructor(
                     moveInDate = checkNotNull(draft.moveInDate),
                     moveOutDate = checkNotNull(draft.moveOutDate),
                     createdAt = original?.createdAt ?: Instant.now(),
+                    returnedOn = original?.returnedOn,
                 ),
             )
             _state.update { it.copy(saved = true) }

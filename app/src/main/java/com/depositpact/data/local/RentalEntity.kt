@@ -19,6 +19,7 @@ data class RentalEntity(
     val moveInEpochDay: Long,
     val moveOutEpochDay: Long,
     val createdAtMillis: Long,
+    val returnedEpochDay: Long?,
 )
 
 fun RentalEntity.toDomain() = Rental(
@@ -31,6 +32,7 @@ fun RentalEntity.toDomain() = Rental(
     moveInDate = LocalDate.ofEpochDay(moveInEpochDay),
     moveOutDate = LocalDate.ofEpochDay(moveOutEpochDay),
     createdAt = Instant.ofEpochMilli(createdAtMillis),
+    returnedOn = returnedEpochDay?.let(LocalDate::ofEpochDay),
 )
 
 fun Rental.toEntity() = RentalEntity(
@@ -44,4 +46,5 @@ fun Rental.toEntity() = RentalEntity(
     moveInEpochDay = moveInDate.toEpochDay(),
     moveOutEpochDay = moveOutDate.toEpochDay(),
     createdAtMillis = createdAt.toEpochMilli(),
+    returnedEpochDay = returnedOn?.toEpochDay(),
 )
