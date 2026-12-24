@@ -1,5 +1,10 @@
 package com.depositpact.presentation.screen.edit
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,11 +30,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.depositpact.R
@@ -48,7 +55,17 @@ import java.util.Currency
 @Composable
 fun EditRentalScreen(onDone: () -> Unit, viewModel: EditRentalViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    LaunchedEffect(state.saved) { if (state.saved) onDone() }
+    val context = LocalContext.current
+    // Asked here, not at first start, because now it is clear what the reminders are for.
+    val askForNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onDone() }
+    LaunchedEffect(state.saved) {
+        if (!state.saved) return@LaunchedEffect
+        val mustAsk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        // If the user refused before, Android answers at once without asking again.
+        if (mustAsk) askForNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) else onDone()
+    }
     val draft = state.draft
     val countries = remember { Countries.all.map { PickerOption(it, Countries.name(it)) }.sortedBy { it.name } }
     val currencies = remember {

@@ -1,6 +1,7 @@
 package com.depositpact.presentation.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -30,7 +31,7 @@ object Routes {
 }
 
 @Composable
-fun AppNavGraph() {
+fun AppNavGraph(rentalToOpen: String?, onRentalOpened: () -> Unit) {
     val nav = rememberNavController()
     NavHost(navController = nav, startDestination = Routes.HOME) {
         composable(Routes.HOME) {
@@ -50,5 +51,12 @@ fun AppNavGraph() {
         }
         composable(Routes.CAMERA) { CameraScreen(onDone = { nav.popBackStack(Routes.CAMERA, inclusive = true) }) }
         composable(Routes.PHOTO) { PhotoScreen(onDone = { nav.popBackStack(Routes.PHOTO, inclusive = true) }) }
+    }
+    // After NavHost, because navigation works only once the screens are known.
+    LaunchedEffect(rentalToOpen) {
+        if (rentalToOpen != null) {
+            nav.navigate(Routes.detail(rentalToOpen)) { popUpTo(Routes.HOME) }
+            onRentalOpened()
+        }
     }
 }

@@ -84,6 +84,19 @@
     <string name="report_not_confirmed">This is the tenant\'s own record. The owner has not confirmed it. Photo times come from the tenant\'s phone.</string>
     <string name="report_footer">DepositPact. A record of a room and its deposit, not legal advice.</string>
 
+    <string name="remind_owner">Send a message to the owner</string>
+    <string name="owner_message">Hello %1$s, my move-out date for %2$s is %3$s. The deposit to return is %4$s. Please tell me how and when you will return it.</string>
+    <string name="reminder_channel">Move-out reminders</string>
+    <plurals name="reminder_days_left">
+        <item quantity="one">You move out tomorrow</item>
+        <item quantity="other">You move out in %1$d days</item>
+    </plurals>
+    <string name="reminder_before">Agree with the owner on how the deposit will be returned.</string>
+    <string name="reminder_title_move_out">Time to move out</string>
+    <string name="reminder_move_out_day">Take the move-out photos before you give back the keys.</string>
+    <string name="reminder_title_after">Did you get your deposit back?</string>
+    <string name="reminder_after">Mark it as returned, or send the owner a message.</string>
+
     <string name="add">Add</string>
     <string name="search">Search</string>
     <string name="save">Save</string>
