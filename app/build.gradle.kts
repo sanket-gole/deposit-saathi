@@ -18,11 +18,11 @@ if (hasFirebaseConfig) {
 }
 
 android {
-    namespace = "com.depositsaathi"
+    namespace = "com.depositpact"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.depositsaathi"
+        applicationId = "com.depositpact"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -93,6 +93,7 @@ dependencies {
     implementation(libs.camerax.lifecycle)
     implementation(libs.camerax.view)
     implementation(libs.coil.compose)
+    implementation(libs.libphonenumber)
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.common)

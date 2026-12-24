@@ -1,6 +1,6 @@
-# Deposit Saathi: guide for Claude
+# DepositPact: guide for Claude
 
-Android app (India) that gives a tenant and a room owner shared proof of a room's condition and the deposit amount. The product idea is in `rent-deposit-app-idea.md`; user-facing docs and the roadmap are in `README.md`.
+Android app for every country that gives a tenant and a room owner shared proof of a room's condition and the deposit amount. The first idea, written for India only, is in `rent-deposit-app-idea.md`; where it differs, this file is right. User-facing docs and the roadmap are in `README.md`.
 
 ## Commands
 
@@ -33,7 +33,7 @@ Never commit straight to `master`, and never merge with a failing build or test.
 
 ## Architecture
 
-One Gradle module, package `com.depositsaathi`:
+One Gradle module, package `com.depositpact`:
 
 | Package | Holds | May depend on |
 |---|---|---|
@@ -46,21 +46,21 @@ Packages are added when a ticket needs them, not in advance.
 
 - ViewModels expose one `StateFlow` of UI state. Screens collect it with `collectAsStateWithLifecycle`.
 - Dependency versions live only in `gradle/libs.versions.toml`. They are chosen to work together and with Android Studio 2025.2, so do not raise one alone.
-- User-visible text goes in `strings.xml`, so Hindi and other languages can be added.
-- Phone numbers are stored as `+91XXXXXXXXXX`; convert input with `IndianPhone.normalize`. Show money with `formatRupees`.
+- User-visible text goes in `strings.xml`, so it can be translated.
+- Nothing may assume one country. Phone numbers are stored as E.164 (`PhoneNumbers`), dates are shown with `display()`.
 - Changing a Room entity needs a higher database version and a migration. Commit the JSON written to `app/schemas/`.
 - Photos come only from the in-app camera, live in `filesDir/photos/<rentalId>/` and are never edited. `PhotoEntity.sha256` is the fingerprint of the original file.
-- Money is a whole number of rupees in a `Long`, never a floating-point type.
+- Money is the `Money` class: a whole number of the smallest unit plus the currency code, never a floating-point type. Never change the decimals of a currency in `Currencies`; it would change saved amounts.
 
 ## Firebase
 
-- `google-services.json` is not in git. Without it, `BuildConfig.USE_FIREBASE_EMULATOR` is true and `FirebaseSetup` uses the project `demo-deposit-saathi`, which can only reach local emulators.
+- `google-services.json` is not in git. Without it, `BuildConfig.USE_FIREBASE_EMULATOR` is true and `FirebaseSetup` uses the project `demo-depositpact`, which can only reach local emulators.
 - The app never connects with a database connection string. Firestore access is controlled by login and security rules.
 
 ## Product rules
 
 - **Works alone.** The app must be useful even if the owner never agrees.
-- **Owner installs nothing.** The owner uses a web page opened from a WhatsApp link.
+- **Owner installs nothing.** The owner uses a web page opened from a link that the tenant shares with any app.
 - **Private data.** Photos of homes and phone numbers: no logging, no backup, no public access, and a way to delete them.
 - **No legal promises.** Never say that a report will win a case.
 - **Own domains only.** Never put a domain in the app that the project does not control.

@@ -9,14 +9,14 @@
 
     <!-- Backup is off: photos of homes and phone numbers must not leave the phone silently. -->
     <application
-        android:name=".DepositSaathiApp"
+        android:name=".DepositPactApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.DepositSaathi">
+        android:theme="@style/Theme.DepositPact">
 
         <activity
             android:name=".MainActivity"
