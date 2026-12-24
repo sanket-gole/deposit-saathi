@@ -27,6 +27,7 @@ import com.depositpact.R
 import com.depositpact.domain.model.Countries
 import com.depositpact.domain.model.PhoneNumbers
 import com.depositpact.domain.model.PhotoPhase
+import com.depositpact.domain.model.Settlement
 import com.depositpact.presentation.common.display
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -40,6 +41,7 @@ fun RentalDetailScreen(
 ) {
     val rental by viewModel.rental.collectAsStateWithLifecycle()
     val photos by viewModel.photos.collectAsStateWithLifecycle()
+    val cuts by viewModel.cuts.collectAsStateWithLifecycle()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
@@ -47,7 +49,10 @@ fun RentalDetailScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.detail_title)) },
                 actions = {
-                    TextButton(onClick = onEdit) { Text(stringResource(R.string.edit)) }
+                    // A finished record stays as it is until "returned" is undone.
+                    if (rental?.returnedOn == null) {
+                        TextButton(onClick = onEdit) { Text(stringResource(R.string.edit)) }
+                    }
                     TextButton(onClick = onBack) { Text(stringResource(R.string.close)) }
                 },
             )
@@ -66,6 +71,14 @@ fun RentalDetailScreen(
             Info(R.string.field_owner_name, item.ownerName)
             Info(R.string.field_owner_phone, PhoneNumbers.display(item.ownerPhone))
             PhotoSection(photos, onTakePhotos, onOpenPhoto)
+            SettlementSection(
+                // The two come from separate queries, so for a moment they can disagree about the currency.
+                Settlement(item.deposit, cuts.filter { it.amount.currencyCode == item.deposit.currencyCode }),
+                item.returnedOn,
+                viewModel::addCut,
+                viewModel::removeCut,
+                viewModel::setReturned,
+            )
             TextButton(onClick = { confirmDelete = true }) {
                 Text(stringResource(R.string.delete_room), color = MaterialTheme.colorScheme.error)
             }

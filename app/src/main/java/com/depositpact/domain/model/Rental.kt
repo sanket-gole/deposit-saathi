@@ -16,4 +16,6 @@ data class Rental(
     val moveInDate: LocalDate,
     val moveOutDate: LocalDate,
     val createdAt: Instant,
+    /** The day the deposit was paid back, or null if it has not been. */
+    val returnedOn: LocalDate? = null,
 )

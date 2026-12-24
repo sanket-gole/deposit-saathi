@@ -71,6 +71,13 @@ private fun RentalCard(rental: Rental, onClick: () -> Unit) {
                 stringResource(R.string.date_range, rental.moveInDate.display(), rental.moveOutDate.display()),
                 style = MaterialTheme.typography.bodyMedium,
             )
+            rental.returnedOn?.let {
+                Text(
+                    stringResource(R.string.returned_on, it.display()),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
         }
     }
 }

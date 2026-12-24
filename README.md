@@ -25,7 +25,7 @@ Each row becomes one GitHub issue, one branch and one pull request.
 | 2 | Add a room with deposit and dates, saved on the phone | Done |
 | 3 | Move-in and move-out photos with date and time | Done |
 | 4 | New name, every country, currency and phone format | Done |
-| 5 | Agreed cuts and marking the deposit as returned | Planned |
+| 5 | Agreed cuts and marking the deposit as returned | Done |
 | 6 | PDF report | Planned |
 | 7 | Move-out reminders | Planned |
 | 8 | Sign in with Google or email | Planned |

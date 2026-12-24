@@ -9,8 +9,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -19,7 +17,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -40,12 +37,11 @@ import com.depositpact.domain.model.Countries
 import com.depositpact.domain.model.Currencies
 import com.depositpact.domain.model.PhoneNumbers
 import com.depositpact.domain.model.RentalField
+import com.depositpact.presentation.common.DateDialog
 import com.depositpact.presentation.common.PickerField
 import com.depositpact.presentation.common.PickerOption
 import com.depositpact.presentation.common.display
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneOffset
 import java.util.Currency
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -78,12 +74,13 @@ fun EditRentalScreen(onDone: () -> Unit, viewModel: EditRentalViewModel = hiltVi
                 draft.address, { viewModel.change(draft.copy(address = it)) }, R.string.field_address,
                 error = R.string.error_address.takeIf { RentalField.ADDRESS in state.errors },
             )
-            PickerField(R.string.field_currency, draft.currencyCode, currencies) {
+            PickerField(R.string.field_currency, draft.currencyCode, currencies, enabled = state.cutsTotal == null) {
                 viewModel.change(draft.copy(currencyCode = it))
             }
             Field(
                 draft.deposit, { viewModel.change(draft.copy(deposit = it)) }, R.string.field_deposit,
                 error = R.string.error_deposit.takeIf { RentalField.DEPOSIT in state.errors },
+                errorText = state.cutsTotal?.let { stringResource(R.string.error_deposit_cuts, it.format()) },
                 keyboard = KeyboardType.Decimal,
                 hint = draft.depositMoney?.format(),
             )
@@ -119,6 +116,7 @@ private fun Field(
     onChange: (String) -> Unit,
     label: Int,
     error: Int?,
+    errorText: String? = null,
     hint: String? = null,
     keyboard: KeyboardType = KeyboardType.Text,
     action: ImeAction = ImeAction.Next,
@@ -128,7 +126,7 @@ private fun Field(
         onValueChange = onChange,
         label = { Text(stringResource(label)) },
         isError = error != null,
-        supportingText = (error?.let { stringResource(it) } ?: hint)?.let { { Text(it) } },
+        supportingText = (error?.let { errorText ?: stringResource(it) } ?: hint)?.let { { Text(it) } },
         singleLine = true,
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.Words,
@@ -139,7 +137,6 @@ private fun Field(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DateField(value: LocalDate?, onChange: (LocalDate) -> Unit, label: Int, error: Int?) {
     var open by rememberSaveable { mutableStateOf(false) }
@@ -157,22 +154,5 @@ private fun DateField(value: LocalDate?, onChange: (LocalDate) -> Unit, label: I
             )
         }
     }
-    if (open) {
-        // The picker works in UTC milliseconds, so convert in UTC to avoid being a day off.
-        val picker = rememberDatePickerState(
-            initialSelectedDateMillis = (value ?: LocalDate.now()).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(),
-        )
-        DatePickerDialog(
-            onDismissRequest = { open = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    picker.selectedDateMillis?.let {
-                        onChange(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate())
-                    }
-                    open = false
-                }) { Text(stringResource(R.string.ok)) }
-            },
-            dismissButton = { TextButton(onClick = { open = false }) { Text(stringResource(R.string.cancel)) } },
-        ) { DatePicker(picker) }
-    }
+    if (open) DateDialog(value ?: LocalDate.now(), onPick = onChange, onDismiss = { open = false })
 }
