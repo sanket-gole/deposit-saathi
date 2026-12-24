@@ -1,89 +1,50 @@
 [versions]
-agp                     = "8.5.2"
-kotlin                  = "2.0.21"
-ksp                     = "2.0.21-1.0.28"
-coreKtx                 = "1.15.0"
-lifecycleRuntimeKtx     = "2.8.7"
-activityCompose         = "1.9.3"
-composeBom              = "2024.12.01"
-navigationCompose       = "2.8.5"
-hilt                    = "2.52"
-hiltNavigationCompose   = "1.2.0"
-room                    = "2.6.1"
-firebaseBom             = "33.7.0"
-cameraX                 = "1.4.1"
-coil                    = "2.7.0"
-retrofit                = "2.11.0"
-okhttp                  = "4.12.0"
-coroutines              = "1.9.0"
-junit                   = "4.13.2"
-junitExt                = "1.2.1"
-espresso                = "3.6.1"
-mockk                   = "1.13.12"
-googleServices          = "4.4.2"
+# AGP 8.13 is the newest line that Android Studio 2025.2 opens without problems.
+agp = "8.13.2"
+kotlin = "2.2.21"
+ksp = "2.2.21-2.0.4"
+hilt = "2.57.2"
+googleServices = "4.4.4"
+coreKtx = "1.17.0"
+activityCompose = "1.11.0"
+lifecycle = "2.9.4"
+composeBom = "2025.10.01"
+navigationCompose = "2.9.5"
+androidxHilt = "1.3.0"
+firebaseBom = "34.4.0"
+coroutines = "1.10.2"
+junit = "4.13.2"
+robolectric = "4.16"
+androidxTestCore = "1.7.0"
+androidxTestExt = "1.3.0"
 
 [libraries]
-# AndroidX Core
-androidx-core-ktx              = { group = "androidx.core",          name = "core-ktx",              version.ref = "coreKtx" }
-androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle",     name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
-androidx-activity-compose      = { group = "androidx.activity",      name = "activity-compose",      version.ref = "activityCompose" }
-
-# Jetpack Compose
-androidx-compose-bom            = { group = "androidx.compose",      name = "compose-bom",           version.ref = "composeBom" }
-androidx-compose-ui             = { group = "androidx.compose.ui",   name = "ui" }
-androidx-compose-ui-graphics    = { group = "androidx.compose.ui",   name = "ui-graphics" }
-androidx-compose-ui-tooling     = { group = "androidx.compose.ui",   name = "ui-tooling" }
-androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
-androidx-compose-ui-test-manifest   = { group = "androidx.compose.ui", name = "ui-test-manifest" }
-androidx-compose-ui-test-junit4     = { group = "androidx.compose.ui", name = "ui-test-junit4" }
-androidx-compose-material3      = { group = "androidx.compose.material3", name = "material3" }
-androidx-compose-material-icons = { group = "androidx.compose.material", name = "material-icons-extended" }
-androidx-navigation-compose     = { group = "androidx.navigation",   name = "navigation-compose",    version.ref = "navigationCompose" }
-
-# Hilt
-hilt-android            = { group = "com.google.dagger", name = "hilt-android",           version.ref = "hilt" }
-hilt-compiler           = { group = "com.google.dagger", name = "hilt-android-compiler",  version.ref = "hilt" }
-hilt-navigation-compose = { group = "androidx.hilt",     name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
-
-# Room
-room-runtime   = { group = "androidx.room", name = "room-runtime",  version.ref = "room" }
-room-ktx       = { group = "androidx.room", name = "room-ktx",      version.ref = "room" }
-room-compiler  = { group = "androidx.room", name = "room-compiler",  version.ref = "room" }
-
-# Firebase
-firebase-bom        = { group = "com.google.firebase", name = "firebase-bom",                version.ref = "firebaseBom" }
-firebase-auth       = { group = "com.google.firebase", name = "firebase-auth-ktx" }
-firebase-firestore  = { group = "com.google.firebase", name = "firebase-firestore-ktx" }
-firebase-storage    = { group = "com.google.firebase", name = "firebase-storage-ktx" }
-firebase-messaging  = { group = "com.google.firebase", name = "firebase-messaging-ktx" }
-
-# CameraX
-camerax-core    = { group = "androidx.camera", name = "camera-core",        version.ref = "cameraX" }
-camerax-camera2 = { group = "androidx.camera", name = "camera-camera2",     version.ref = "cameraX" }
-camerax-lifecycle = { group = "androidx.camera", name = "camera-lifecycle",  version.ref = "cameraX" }
-camerax-view    = { group = "androidx.camera", name = "camera-view",         version.ref = "cameraX" }
-
-# Coil
-coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
-
-# Retrofit + OkHttp
-retrofit           = { group = "com.squareup.retrofit2", name = "retrofit",           version.ref = "retrofit" }
-retrofit-gson      = { group = "com.squareup.retrofit2", name = "converter-gson",     version.ref = "retrofit" }
-okhttp-logging     = { group = "com.squareup.okhttp3",   name = "logging-interceptor", version.ref = "okhttp" }
-
-# Coroutines
-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
-
-# Testing
-junit            = { group = "junit",                    name = "junit",                   version.ref = "junit" }
-junit-ext        = { group = "androidx.test.ext",        name = "junit",                   version.ref = "junitExt" }
-espresso-core    = { group = "androidx.test.espresso",   name = "espresso-core",           version.ref = "espresso" }
-mockk            = { group = "io.mockk",                 name = "mockk",                   version.ref = "mockk" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hilt-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
+androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "androidxHilt" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-common = { module = "com.google.firebase:firebase-common" }
+coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+junit = { module = "junit:junit", version.ref = "junit" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+androidx-test-core = { module = "androidx.test:core-ktx", version.ref = "androidxTestCore" }
+androidx-test-ext-junit = { module = "androidx.test.ext:junit-ktx", version.ref = "androidxTestExt" }
 
 [plugins]
-android-application = { id = "com.android.application",        version.ref = "agp" }
-kotlin-android      = { id = "org.jetbrains.kotlin.android",   version.ref = "kotlin" }
-kotlin-compose      = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-ksp                 = { id = "com.google.devtools.ksp",         version.ref = "ksp" }
-hilt                = { id = "com.google.dagger.hilt.android",  version.ref = "hilt" }
-google-services     = { id = "com.google.gms.google-services",  version.ref = "googleServices" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }

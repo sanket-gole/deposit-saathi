@@ -22,3 +22,11 @@ keystore.properties
 
 # Kotlin
 *.kotlin_module
+.kotlin/
+
+# Local tools
+.qodo/
+.firebase/
+*-debug.log
+node_modules/
+emulator-data/

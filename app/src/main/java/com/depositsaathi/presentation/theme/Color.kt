@@ -2,8 +2,11 @@ package com.depositsaathi.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 
-val SaffronOrange  = Color(0xFFFF6F00) // primary — trust, India
-val DeepTeal       = Color(0xFF00695C) // secondary — calm, money
-val LightCream     = Color(0xFFFFF8E1) // background
-val ErrorRed       = Color(0xFFB71C1C)
-val OnPrimary      = Color(0xFFFFFFFF)
+val Teal = Color(0xFF00695C)
+val TealContainer = Color(0xFFB2DFDB)
+val OnTealContainer = Color(0xFF00201C)
+val Saffron = Color(0xFF9A4600)
+val SaffronContainer = Color(0xFFFFDCC4)
+val OnSaffronContainer = Color(0xFF321300)
+val Background = Color(0xFFFAFDFB)
+val ErrorRed = Color(0xFFB71C1C)
