@@ -4,16 +4,37 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.depositsaathi.presentation.screen.detail.RentalDetailScreen
+import com.depositsaathi.presentation.screen.edit.EditRentalScreen
 import com.depositsaathi.presentation.screen.home.HomeScreen
 
 object Routes {
+    const val RENTAL_ID = "rentalId"
     const val HOME = "home"
+    const val ADD = "add"
+    const val EDIT = "edit/{$RENTAL_ID}"
+    const val DETAIL = "rental/{$RENTAL_ID}"
+
+    fun edit(id: String) = "edit/$id"
+    fun detail(id: String) = "rental/$id"
 }
 
 @Composable
 fun AppNavGraph() {
-    val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = Routes.HOME) {
-        composable(Routes.HOME) { HomeScreen() }
+    val nav = rememberNavController()
+    NavHost(navController = nav, startDestination = Routes.HOME) {
+        composable(Routes.HOME) {
+            HomeScreen(onAdd = { nav.navigate(Routes.ADD) }, onOpen = { nav.navigate(Routes.detail(it)) })
+        }
+        // popBackStack with a route does nothing on a second tap, so the home screen is never closed by mistake.
+        composable(Routes.ADD) { EditRentalScreen(onDone = { nav.popBackStack(Routes.ADD, inclusive = true) }) }
+        composable(Routes.EDIT) { EditRentalScreen(onDone = { nav.popBackStack(Routes.EDIT, inclusive = true) }) }
+        composable(Routes.DETAIL) { entry ->
+            val id = checkNotNull(entry.arguments?.getString(Routes.RENTAL_ID))
+            RentalDetailScreen(
+                onEdit = { nav.navigate(Routes.edit(id)) },
+                onBack = { nav.popBackStack(Routes.DETAIL, inclusive = true) },
+            )
+        }
     }
 }

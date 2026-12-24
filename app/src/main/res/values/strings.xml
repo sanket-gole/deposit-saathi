@@ -4,4 +4,36 @@
     <string name="home_title">My rooms</string>
     <string name="home_empty_title">No rooms yet</string>
     <string name="home_empty_body">Add your room on move-in day and keep proof of its condition for when you ask for your deposit back.</string>
+    <string name="home_add">Add room</string>
+    <string name="deposit_amount">Deposit %1$s</string>
+    <string name="date_range">%1$s to %2$s</string>
+    <string name="label_value">%1$s: %2$s</string>
+
+    <string name="edit_title_new">Add room</string>
+    <string name="edit_title">Edit room</string>
+    <string name="field_address">Room or flat address</string>
+    <string name="field_deposit">Deposit (₹)</string>
+    <string name="field_move_in">Move-in date</string>
+    <string name="field_move_out">Move-out date</string>
+    <string name="field_owner_name">Owner name</string>
+    <string name="field_owner_phone">Owner mobile number</string>
+    <string name="choose_date">choose</string>
+    <string name="error_address">Enter the address</string>
+    <string name="error_deposit">Enter an amount from ₹1 to ₹1,00,00,000</string>
+    <string name="error_move_in">Choose the move-in date</string>
+    <string name="error_move_out">Choose a date after the move-in date</string>
+    <string name="error_owner_name">Enter the owner\'s name</string>
+    <string name="error_owner_phone">Enter a 10-digit Indian mobile number</string>
+
+    <string name="detail_title">Room details</string>
+    <string name="delete_room">Delete this room</string>
+    <string name="delete_title">Delete this room?</string>
+    <string name="delete_body">Its details will be removed from this phone. This cannot be undone.</string>
+
+    <string name="save">Save</string>
+    <string name="edit">Edit</string>
+    <string name="close">Close</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
 </resources>

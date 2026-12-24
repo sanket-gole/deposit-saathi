@@ -22,7 +22,7 @@ Each row becomes one GitHub issue, one branch and one pull request.
 | Step | Work | State |
 |---|---|---|
 | 1 | Project builds, workflow documented | Done |
-| 2 | Add a room with deposit and dates, saved on the phone | Planned |
+| 2 | Add a room with deposit and dates, saved on the phone | Done |
 | 3 | Move-in and move-out photos with date and time | Planned |
 | 4 | Sign in with a phone number | Planned |
 | 5 | Cloud sync with security rules | Planned |
@@ -41,6 +41,7 @@ Not in the first version: online payments, chat, rent tracking, iPhone app, AI d
 |---|---|
 | App | Kotlin, Jetpack Compose, Material 3 |
 | Structure | One module: `domain`, `data`, `presentation`; Hilt for wiring |
+| On the phone | Room database, works offline |
 | Backend | Firebase, with local emulators for development |
 | Build | Gradle 9.1, Android Gradle Plugin 8.13 |
 | Android versions | 8.0 (API 26) and newer; targets API 36 |
