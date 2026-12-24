@@ -47,6 +47,8 @@ Packages are added when a ticket needs them, not in advance.
 - ViewModels expose one `StateFlow` of UI state. Screens collect it with `collectAsStateWithLifecycle`.
 - Dependency versions live only in `gradle/libs.versions.toml`. They are chosen to work together and with Android Studio 2025.2, so do not raise one alone.
 - User-visible text goes in `strings.xml`, so Hindi and other languages can be added.
+- Phone numbers are stored as `+91XXXXXXXXXX`; convert input with `IndianPhone.normalize`. Show money with `formatRupees`.
+- Changing a Room entity needs a higher database version and a migration. Commit the JSON written to `app/schemas/`.
 - Money is a whole number of rupees in a `Long`, never a floating-point type.
 
 ## Firebase
