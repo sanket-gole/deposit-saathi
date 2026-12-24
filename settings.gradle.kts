@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DepositSaathi"
+rootProject.name = "DepositPact"
 include(":app")

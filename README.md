@@ -1,14 +1,14 @@
-# Deposit Saathi
+# DepositPact
 
-An Android app for India that helps tenants and room owners avoid fights over the rent deposit. Both sides agree on the room's condition and the deposit on move-in day, and get a before-and-after report on move-out day.
+An Android app that helps tenants and room owners avoid fights over the rent deposit, in any country. Both sides agree on the room's condition and the deposit on move-in day, and get a before-and-after report on move-out day.
 
 **Status:** in development, not on the Play Store yet.
 
 ## How it will work
 
 1. On move-in day the tenant photographs each room and enters the deposit and dates.
-2. The owner opens a WhatsApp link, checks the photos and agrees. No app needed.
-3. Before move-out, the tenant is reminded and can remind the owner on WhatsApp.
+2. The owner opens a link sent by WhatsApp, SMS, email or any other app, checks the photos and agrees. No app needed.
+3. Before move-out, the tenant is reminded and can remind the owner the same way.
 4. On move-out day the tenant takes the photos again and both sides record any agreed cuts.
 5. The app makes a PDF with the photos, the deposit, the cuts and the amount to return.
 6. When the money is paid, it is marked as returned.
@@ -24,14 +24,15 @@ Each row becomes one GitHub issue, one branch and one pull request.
 | 1 | Project builds, workflow documented | Done |
 | 2 | Add a room with deposit and dates, saved on the phone | Done |
 | 3 | Move-in and move-out photos with date and time | Done |
-| 4 | Sign in with a phone number | Planned |
-| 5 | Cloud sync with security rules | Planned |
-| 6 | Owner web page and WhatsApp link | Planned |
+| 4 | New name, every country, currency and phone format | Done |
+| 5 | Agreed cuts and marking the deposit as returned | Planned |
+| 6 | PDF report | Planned |
 | 7 | Move-out reminders | Planned |
-| 8 | Agreed cuts and marking the deposit as returned | Planned |
-| 9 | PDF report | Planned |
-| 10 | Delete account and data, privacy policy | Planned |
-| 11 | Release build and Play Store listing | Planned |
+| 8 | Sign in with Google or email | Planned |
+| 9 | Cloud sync with security rules | Planned |
+| 10 | Owner web page and shared link | Planned |
+| 11 | Delete account and data, privacy policy | Planned |
+| 12 | Release build and Play Store listing | Planned |
 
 Not in the first version: online payments, chat, rent tracking, iPhone app, AI damage check.
 
@@ -63,7 +64,7 @@ Or open the folder in Android Studio and press **Run**. If Gradle complains abou
 
 ### Firebase
 
-The app builds without a Firebase project and then uses local emulators. To use a real project, register an Android app with the package name `com.depositsaathi` and put its `google-services.json` in `app/`. That file is ignored by git.
+The app builds without a Firebase project and then uses local emulators. To use a real project, register an Android app with the package name `com.depositpact` and put its `google-services.json` in `app/`. That file is ignored by git.
 
 ## Contributing
 
@@ -71,5 +72,5 @@ One issue, one branch (`<issue>-<type>-<title>`), one pull request that closes t
 
 ## Good to know
 
-- The original idea, pricing guesses and risks are in [rent-deposit-app-idea.md](rent-deposit-app-idea.md).
+- The project began as "Deposit Saathi" for India, so the repository still has that name. The original idea, pricing guesses and risks are in [rent-deposit-app-idea.md](rent-deposit-app-idea.md).
 - The report is a record of what both sides agreed. It is not legal advice and does not promise a result in a dispute.
