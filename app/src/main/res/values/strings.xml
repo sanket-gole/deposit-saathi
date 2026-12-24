@@ -75,6 +75,15 @@
     <string name="settlement_own_record">This is your own record. The owner has not confirmed it.</string>
     <string name="error_deposit_cuts">Enter at least %1$s, the total of the recorded cuts</string>
 
+    <string name="report_share">Share PDF report</string>
+    <string name="report_creating">Creating report…</string>
+    <string name="report_failed">The report could not be created. Check free space and try again.</string>
+    <string name="report_title">Rent deposit report</string>
+    <string name="report_created">Created %1$s with DepositPact</string>
+    <string name="report_not_returned">Not marked as returned</string>
+    <string name="report_not_confirmed">This is the tenant\'s own record. The owner has not confirmed it. Photo times come from the tenant\'s phone.</string>
+    <string name="report_footer">DepositPact. A record of a room and its deposit, not legal advice.</string>
+
     <string name="add">Add</string>
     <string name="search">Search</string>
     <string name="save">Save</string>

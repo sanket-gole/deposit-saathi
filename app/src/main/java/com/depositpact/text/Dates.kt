@@ -1,4 +1,4 @@
-package com.depositpact.presentation.common
+package com.depositpact.text
 
 import java.time.Instant
 import java.time.LocalDate

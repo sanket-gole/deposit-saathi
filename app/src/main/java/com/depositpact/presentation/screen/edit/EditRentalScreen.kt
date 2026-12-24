@@ -40,7 +40,7 @@ import com.depositpact.domain.model.RentalField
 import com.depositpact.presentation.common.DateDialog
 import com.depositpact.presentation.common.PickerField
 import com.depositpact.presentation.common.PickerOption
-import com.depositpact.presentation.common.display
+import com.depositpact.text.display
 import java.time.LocalDate
 import java.util.Currency
 

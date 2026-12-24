@@ -54,7 +54,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.depositpact.R
 import com.depositpact.domain.model.PhotoArea
 import com.depositpact.domain.model.PhotoPhase
-import com.depositpact.presentation.common.label
+import com.depositpact.text.label
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.io.File
 import kotlin.coroutines.resume

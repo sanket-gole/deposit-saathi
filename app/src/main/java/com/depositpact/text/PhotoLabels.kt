@@ -1,4 +1,4 @@
-package com.depositpact.presentation.common
+package com.depositpact.text
 
 import androidx.annotation.StringRes
 import com.depositpact.R

@@ -7,12 +7,14 @@ import com.depositpact.data.local.PhoneDeviceCountry
 import com.depositpact.data.local.PhotoDao
 import com.depositpact.data.local.RentalDao
 import com.depositpact.data.local.SettlementDao
+import com.depositpact.data.report.PdfReportCreator
 import com.depositpact.data.repository.LocalPhotoRepository
 import com.depositpact.data.repository.LocalRentalRepository
 import com.depositpact.data.repository.LocalSettlementRepository
 import com.depositpact.domain.repository.DeviceCountry
 import com.depositpact.domain.repository.PhotoRepository
 import com.depositpact.domain.repository.RentalRepository
+import com.depositpact.domain.repository.ReportCreator
 import com.depositpact.domain.repository.SettlementRepository
 import dagger.Binds
 import dagger.Module
@@ -33,6 +35,9 @@ abstract class DataModule {
 
     @Binds
     abstract fun settlementRepository(impl: LocalSettlementRepository): SettlementRepository
+
+    @Binds
+    abstract fun reportCreator(impl: PdfReportCreator): ReportCreator
 
     @Binds
     abstract fun deviceCountry(impl: PhoneDeviceCountry): DeviceCountry

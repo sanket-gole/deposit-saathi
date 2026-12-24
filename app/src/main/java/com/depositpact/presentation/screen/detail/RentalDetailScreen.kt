@@ -1,5 +1,8 @@
 package com.depositpact.presentation.screen.detail
 
+import android.content.ClipData
+import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,18 +12,22 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.depositpact.R
@@ -28,7 +35,8 @@ import com.depositpact.domain.model.Countries
 import com.depositpact.domain.model.PhoneNumbers
 import com.depositpact.domain.model.PhotoPhase
 import com.depositpact.domain.model.Settlement
-import com.depositpact.presentation.common.display
+import com.depositpact.text.display
+import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -42,6 +50,14 @@ fun RentalDetailScreen(
     val rental by viewModel.rental.collectAsStateWithLifecycle()
     val photos by viewModel.photos.collectAsStateWithLifecycle()
     val cuts by viewModel.cuts.collectAsStateWithLifecycle()
+    val report by viewModel.report.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    LaunchedEffect(report) {
+        (report as? ReportState.Ready)?.let {
+            sharePdf(context, it.file)
+            viewModel.reportShared()
+        }
+    }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
@@ -79,6 +95,16 @@ fun RentalDetailScreen(
                 viewModel::removeCut,
                 viewModel::setReturned,
             )
+            OutlinedButton(
+                onClick = viewModel::createReport,
+                enabled = report != ReportState.Creating,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(if (report == ReportState.Creating) R.string.report_creating else R.string.report_share))
+            }
+            if (report == ReportState.Failed) {
+                Text(stringResource(R.string.report_failed), color = MaterialTheme.colorScheme.error)
+            }
             TextButton(onClick = { confirmDelete = true }) {
                 Text(stringResource(R.string.delete_room), color = MaterialTheme.colorScheme.error)
             }
@@ -99,6 +125,17 @@ fun RentalDetailScreen(
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
+}
+
+private fun sharePdf(context: Context, file: File) {
+    val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
+    val send = Intent(Intent.ACTION_SEND).apply {
+        type = "application/pdf"
+        putExtra(Intent.EXTRA_STREAM, uri)
+        clipData = ClipData.newRawUri(null, uri) // Lets the share sheet itself read the file for a preview.
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    context.startActivity(Intent.createChooser(send, context.getString(R.string.report_share)))
 }
 
 @Composable
