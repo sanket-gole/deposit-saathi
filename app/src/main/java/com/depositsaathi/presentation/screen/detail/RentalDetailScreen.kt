@@ -24,17 +24,21 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.depositsaathi.R
+import com.depositsaathi.domain.model.PhotoPhase
 import com.depositsaathi.domain.model.formatRupees
 import com.depositsaathi.presentation.common.display
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RentalDetailScreen(
+    onTakePhotos: (PhotoPhase) -> Unit,
+    onOpenPhoto: (String) -> Unit,
     onEdit: () -> Unit,
     onBack: () -> Unit,
     viewModel: RentalDetailViewModel = hiltViewModel(),
 ) {
     val rental by viewModel.rental.collectAsStateWithLifecycle()
+    val photos by viewModel.photos.collectAsStateWithLifecycle()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
@@ -59,6 +63,7 @@ fun RentalDetailScreen(
             Info(R.string.field_move_out, item.moveOutDate.display())
             Info(R.string.field_owner_name, item.ownerName)
             Info(R.string.field_owner_phone, item.ownerPhone)
+            PhotoSection(photos, onTakePhotos, onOpenPhoto)
             TextButton(onClick = { confirmDelete = true }) {
                 Text(stringResource(R.string.delete_room), color = MaterialTheme.colorScheme.error)
             }

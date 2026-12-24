@@ -89,6 +89,11 @@ dependencies {
     implementation(libs.room.runtime)
     ksp(libs.room.compiler)
 
+    implementation(libs.camerax.camera2)
+    implementation(libs.camerax.lifecycle)
+    implementation(libs.camerax.view)
+    implementation(libs.coil.compose)
+
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.common)
 

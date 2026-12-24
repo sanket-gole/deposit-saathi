@@ -23,7 +23,7 @@ Each row becomes one GitHub issue, one branch and one pull request.
 |---|---|---|
 | 1 | Project builds, workflow documented | Done |
 | 2 | Add a room with deposit and dates, saved on the phone | Done |
-| 3 | Move-in and move-out photos with date and time | Planned |
+| 3 | Move-in and move-out photos with date and time | Done |
 | 4 | Sign in with a phone number | Planned |
 | 5 | Cloud sync with security rules | Planned |
 | 6 | Owner web page and WhatsApp link | Planned |
@@ -41,7 +41,8 @@ Not in the first version: online payments, chat, rent tracking, iPhone app, AI d
 |---|---|
 | App | Kotlin, Jetpack Compose, Material 3 |
 | Structure | One module: `domain`, `data`, `presentation`; Hilt for wiring |
-| On the phone | Room database, works offline |
+| On the phone | Room database and private photo files, works offline |
+| Camera | CameraX inside the app; photos cannot be picked from the gallery |
 | Backend | Firebase, with local emulators for development |
 | Build | Gradle 9.1, Android Gradle Plugin 8.13 |
 | Android versions | 8.0 (API 26) and newer; targets API 36 |

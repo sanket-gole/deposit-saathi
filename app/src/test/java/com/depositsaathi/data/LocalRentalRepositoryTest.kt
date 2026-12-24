@@ -4,6 +4,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.depositsaathi.data.local.AppDatabase
+import com.depositsaathi.data.local.PhotoFiles
 import com.depositsaathi.data.repository.LocalRentalRepository
 import com.depositsaathi.domain.model.Rental
 import kotlinx.coroutines.flow.first
@@ -21,7 +22,7 @@ class LocalRentalRepositoryTest {
     private val database = Room.inMemoryDatabaseBuilder(
         ApplicationProvider.getApplicationContext(), AppDatabase::class.java,
     ).build()
-    private val repository = LocalRentalRepository(database.rentalDao())
+    private val repository = LocalRentalRepository(database.rentalDao(), PhotoFiles(ApplicationProvider.getApplicationContext()))
 
     private val rental = Rental(
         id = "a", address = "Room 4", ownerName = "Asha", ownerPhone = "+919876543210", depositRupees = 50_000,

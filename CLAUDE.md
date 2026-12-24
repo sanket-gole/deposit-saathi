@@ -49,6 +49,7 @@ Packages are added when a ticket needs them, not in advance.
 - User-visible text goes in `strings.xml`, so Hindi and other languages can be added.
 - Phone numbers are stored as `+91XXXXXXXXXX`; convert input with `IndianPhone.normalize`. Show money with `formatRupees`.
 - Changing a Room entity needs a higher database version and a migration. Commit the JSON written to `app/schemas/`.
+- Photos come only from the in-app camera, live in `filesDir/photos/<rentalId>/` and are never edited. `PhotoEntity.sha256` is the fingerprint of the original file.
 - Money is a whole number of rupees in a `Long`, never a floating-point type.
 
 ## Firebase
