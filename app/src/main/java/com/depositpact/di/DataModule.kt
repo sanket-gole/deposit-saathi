@@ -6,6 +6,7 @@ import com.depositpact.data.local.AppDatabase
 import com.depositpact.data.local.PhoneDeviceCountry
 import com.depositpact.data.local.PhotoDao
 import com.depositpact.data.local.RentalDao
+import com.depositpact.data.local.SentReminderDao
 import com.depositpact.data.local.SettlementDao
 import com.depositpact.data.report.PdfReportCreator
 import com.depositpact.data.repository.LocalPhotoRepository
@@ -53,6 +54,9 @@ abstract class DataModule {
 
         @Provides
         fun photoDao(database: AppDatabase): PhotoDao = database.photoDao()
+
+        @Provides
+        fun sentReminderDao(database: AppDatabase): SentReminderDao = database.sentReminderDao()
 
         @Provides
         fun settlementDao(database: AppDatabase): SettlementDao = database.settlementDao()

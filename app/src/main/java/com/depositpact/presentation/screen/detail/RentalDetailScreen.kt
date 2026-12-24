@@ -75,6 +75,8 @@ fun RentalDetailScreen(
         },
     ) { padding ->
         val item = rental ?: return@Scaffold
+        // The two come from separate queries, so for a moment they can disagree about the currency.
+        val settlement = Settlement(item.deposit, cuts.filter { it.amount.currencyCode == item.deposit.currencyCode })
         Column(
             Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -88,13 +90,24 @@ fun RentalDetailScreen(
             Info(R.string.field_owner_phone, PhoneNumbers.display(item.ownerPhone))
             PhotoSection(photos, onTakePhotos, onOpenPhoto)
             SettlementSection(
-                // The two come from separate queries, so for a moment they can disagree about the currency.
-                Settlement(item.deposit, cuts.filter { it.amount.currencyCode == item.deposit.currencyCode }),
+                settlement,
                 item.returnedOn,
                 viewModel::addCut,
                 viewModel::removeCut,
                 viewModel::setReturned,
             )
+            if (item.returnedOn == null) {
+                val message = stringResource(
+                    R.string.owner_message,
+                    item.ownerName,
+                    item.address,
+                    item.moveOutDate.display(),
+                    settlement.toReturn.format(),
+                )
+                OutlinedButton(onClick = { shareText(context, message) }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.remind_owner))
+                }
+            }
             OutlinedButton(
                 onClick = viewModel::createReport,
                 enabled = report != ReportState.Creating,
@@ -125,6 +138,11 @@ fun RentalDetailScreen(
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
+}
+
+private fun shareText(context: Context, message: String) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message)
+    context.startActivity(Intent.createChooser(send, context.getString(R.string.remind_owner)))
 }
 
 private fun sharePdf(context: Context, file: File) {
