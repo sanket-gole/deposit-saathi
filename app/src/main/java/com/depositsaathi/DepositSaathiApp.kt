@@ -4,4 +4,9 @@ import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
-class DepositSaathiApp : Application()
+class DepositSaathiApp : Application() {
+    override fun onCreate() {
+        FirebaseSetup.initialize(this)
+        super.onCreate()
+    }
+}

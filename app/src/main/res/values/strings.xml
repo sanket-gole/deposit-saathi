@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Deposit Saathi</string>
+    <string name="home_title">My rooms</string>
+    <string name="home_empty_title">No rooms yet</string>
+    <string name="home_empty_body">Add your room on move-in day and keep proof of its condition for when you ask for your deposit back.</string>
+</resources>
