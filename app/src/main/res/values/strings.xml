@@ -28,7 +28,37 @@
     <string name="detail_title">Room details</string>
     <string name="delete_room">Delete this room</string>
     <string name="delete_title">Delete this room?</string>
-    <string name="delete_body">Its details will be removed from this phone. This cannot be undone.</string>
+    <string name="delete_body">Its details and photos will be removed from this phone. This cannot be undone.</string>
+
+    <string name="photos_title">Photos</string>
+    <string name="photos_empty">Photograph walls, floor, fittings and any damage that is already there.</string>
+    <string name="photos_missing">No photo</string>
+    <string name="phase_move_in">Move-in</string>
+    <string name="phase_move_out">Move-out</string>
+    <string name="take_move_in">Take move-in photos</string>
+    <string name="take_move_out">Take move-out photos</string>
+    <string name="area_living">Living room</string>
+    <string name="area_bedroom">Bedroom</string>
+    <string name="area_kitchen">Kitchen</string>
+    <string name="area_bathroom">Bathroom</string>
+    <string name="area_balcony">Balcony</string>
+    <string name="area_other">Other</string>
+    <string name="photo_description">%1$s photo of %2$s, %3$s</string>
+    <string name="photo_title">%1$s: %2$s</string>
+    <string name="photo_taken">Taken %1$s (phone time)</string>
+    <string name="photo_changed">This file is missing or was changed after it was taken.</string>
+    <string name="photo_delete_title">Delete this photo?</string>
+    <string name="photo_delete_body">This cannot be undone.</string>
+    <string name="camera_shutter">Take photo</string>
+    <string name="camera_done">Done</string>
+    <plurals name="camera_count">
+        <item quantity="one">%1$d photo of this area</item>
+        <item quantity="other">%1$d photos of this area</item>
+    </plurals>
+    <string name="camera_failed">The photo could not be saved. Check free space and try again.</string>
+    <string name="camera_permission">The app needs the camera to take proof photos of your room.</string>
+    <string name="camera_allow">Allow camera</string>
+    <string name="open_settings">Open phone settings</string>
 
     <string name="save">Save</string>
     <string name="edit">Edit</string>

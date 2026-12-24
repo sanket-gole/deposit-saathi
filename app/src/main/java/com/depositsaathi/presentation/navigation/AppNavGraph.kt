@@ -4,19 +4,29 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.depositsaathi.domain.model.PhotoPhase
+import com.depositsaathi.presentation.screen.camera.CameraScreen
 import com.depositsaathi.presentation.screen.detail.RentalDetailScreen
 import com.depositsaathi.presentation.screen.edit.EditRentalScreen
 import com.depositsaathi.presentation.screen.home.HomeScreen
+import com.depositsaathi.presentation.screen.photo.PhotoScreen
 
 object Routes {
     const val RENTAL_ID = "rentalId"
+    const val PHASE = "phase"
+    const val PHOTO_ID = "photoId"
     const val HOME = "home"
     const val ADD = "add"
     const val EDIT = "edit/{$RENTAL_ID}"
     const val DETAIL = "rental/{$RENTAL_ID}"
 
+    const val CAMERA = "camera/{$RENTAL_ID}/{$PHASE}"
+    const val PHOTO = "photo/{$PHOTO_ID}"
+
     fun edit(id: String) = "edit/$id"
     fun detail(id: String) = "rental/$id"
+    fun camera(id: String, phase: PhotoPhase) = "camera/$id/${phase.name}"
+    fun photo(id: String) = "photo/$id"
 }
 
 @Composable
@@ -32,9 +42,13 @@ fun AppNavGraph() {
         composable(Routes.DETAIL) { entry ->
             val id = checkNotNull(entry.arguments?.getString(Routes.RENTAL_ID))
             RentalDetailScreen(
+                onTakePhotos = { nav.navigate(Routes.camera(id, it)) },
+                onOpenPhoto = { nav.navigate(Routes.photo(it)) },
                 onEdit = { nav.navigate(Routes.edit(id)) },
                 onBack = { nav.popBackStack(Routes.DETAIL, inclusive = true) },
             )
         }
+        composable(Routes.CAMERA) { CameraScreen(onDone = { nav.popBackStack(Routes.CAMERA, inclusive = true) }) }
+        composable(Routes.PHOTO) { PhotoScreen(onDone = { nav.popBackStack(Routes.PHOTO, inclusive = true) }) }
     }
 }

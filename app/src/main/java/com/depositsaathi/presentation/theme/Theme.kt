@@ -16,6 +16,8 @@ private val LightColors = lightColorScheme(
     onSecondaryContainer = OnSaffronContainer,
     background = Background,
     surface = Background,
+    surfaceVariant = CardSurface,
+    surfaceContainerHighest = CardSurface,
     error = ErrorRed,
 )
 
