@@ -40,6 +40,7 @@ One Gradle module, package `com.depositpact`:
 | `domain` | Plain Kotlin models, rules, repository interfaces | nothing Android |
 | `data` | Room, Firebase, files, repository implementations | `domain` |
 | `presentation` | Compose screens, one ViewModel per screen, theme, navigation | `domain` |
+| `text` | How dates and labels are written, for screens and the PDF | `domain` |
 | `di` | Hilt modules | all |
 
 Packages are added when a ticket needs them, not in advance.
@@ -50,6 +51,7 @@ Packages are added when a ticket needs them, not in advance.
 - Nothing may assume one country. Phone numbers are stored as E.164 (`PhoneNumbers`), dates are shown with `display()`.
 - Changing a Room entity needs a higher database version and a migration. Commit the JSON written to `app/schemas/`.
 - Cuts have no currency of their own; they use the deposit's. `SettlementDao` enforces the limits in one transaction, so add new rules there and not only in the screen.
+- `PdfReportCreator` writes to `cacheDir/reports`, the only folder that `FileProvider` may share. The report must say what the owner has and has not confirmed.
 - Photos come only from the in-app camera, live in `filesDir/photos/<rentalId>/` and are never edited. `PhotoEntity.sha256` is the fingerprint of the original file.
 - Money is the `Money` class: a whole number of the smallest unit plus the currency code, never a floating-point type. Never change the decimals of a currency in `Currencies`; it would change saved amounts.
 

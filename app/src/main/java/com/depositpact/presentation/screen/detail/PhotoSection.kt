@@ -21,8 +21,8 @@ import com.depositpact.R
 import com.depositpact.domain.model.Photo
 import com.depositpact.domain.model.PhotoArea
 import com.depositpact.domain.model.PhotoPhase
-import com.depositpact.presentation.common.display
-import com.depositpact.presentation.common.label
+import com.depositpact.text.display
+import com.depositpact.text.label
 
 /** Move-in photos on the left, move-out photos on the right, grouped by area. */
 @Composable

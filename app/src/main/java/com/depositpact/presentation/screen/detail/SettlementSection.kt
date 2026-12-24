@@ -30,7 +30,7 @@ import com.depositpact.domain.model.Cut
 import com.depositpact.domain.model.Money
 import com.depositpact.domain.model.Settlement
 import com.depositpact.presentation.common.DateDialog
-import com.depositpact.presentation.common.display
+import com.depositpact.text.display
 import java.time.LocalDate
 
 @Composable

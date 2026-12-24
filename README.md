@@ -26,7 +26,7 @@ Each row becomes one GitHub issue, one branch and one pull request.
 | 3 | Move-in and move-out photos with date and time | Done |
 | 4 | New name, every country, currency and phone format | Done |
 | 5 | Agreed cuts and marking the deposit as returned | Done |
-| 6 | PDF report | Planned |
+| 6 | PDF report | Done |
 | 7 | Move-out reminders | Planned |
 | 8 | Sign in with Google or email | Planned |
 | 9 | Cloud sync with security rules | Planned |
@@ -44,6 +44,7 @@ Not in the first version: online payments, chat, rent tracking, iPhone app, AI d
 | Structure | One module: `domain`, `data`, `presentation`; Hilt for wiring |
 | On the phone | Room database and private photo files, works offline |
 | Camera | CameraX inside the app; photos cannot be picked from the gallery |
+| Report | PDF made on the phone, shared with any app |
 | Backend | Firebase, with local emulators for development |
 | Build | Gradle 9.1, Android Gradle Plugin 8.13 |
 | Android versions | 8.0 (API 26) and newer; targets API 36 |
